@@ -83,7 +83,7 @@ function head({ title, description, canonical, image, schema = [], preload = '',
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${abs(canonical)}"><meta property="og:image" content="${esc(og)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(og)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin><link rel="preconnect" href="https://ima.unice.com" crossorigin>
 ${preload}
 <link rel="stylesheet" href="/assets/site.css?v=${V}">
@@ -250,6 +250,7 @@ function home() {
 </section>
 
 ${collection({ id: 'the-edit', cls: 'band-sky', eyebrow: 'The Edit', title: 'Twenty Pieces We’d Actually Wear', text: 'Our shortlist across four brands: twelve spec-checked favourites plus eight more from the official stores.', more: ['/collections/lace-wigs.html', 'Explore all'], items: [...curated, ...mixBrands(store, 20 - curated.length)].map((p, i) => card(p, { eager: i < 2 })), label: 'The Edit' })}
+${(() => { const inEdit = new Set(mixBrands(store, 20 - curated.length)); const more = mixBrands(store.filter((p) => !inEdit.has(p)), 30); return more.length ? collection({ id: 'shop-30', eyebrow: 'Shop the stores', title: `${more.length} More Picks From Our Brands`, text: 'Wigs and hair care from UNice, Zlike, Allove Hair and Jumy Bee. Swipe or use the arrows; every link opens the official store. <a href="/affiliate-disclosure.html">How we earn</a>.', more: ['/brands/', 'All brands'], items: more.map((p) => card(p)), label: 'More picks' }) : ''; })()}
 
 ${data.partners.map((b) => `${stories[b.id] ? story(stories[b.id][0], stories[b.id][1], stories[b.id][2], stories[b.id][3], `<a class="btn" href="/brands/${b.id}.html">Shop all ${byBrand(b.id).length} ${esc(b.name)} picks</a><a class="btn alt" href="${esc(b.url)}" target="_blank" rel="sponsored noopener">Visit ${esc(b.domain)}</a>`) : ''}
 ${collection({ id: 'brand-' + b.id, eyebrow: b.id === 'jumybee' ? 'Hair care' : 'Shop by brand', title: b.name, text: esc(b.tagline), more: [`/brands/${b.id}.html`, 'Explore all'], items: mix(byBrand(b.id), 20).map((p) => card(p)), label: b.name })}`).join('\n')}
