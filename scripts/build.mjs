@@ -195,12 +195,8 @@ const amzIc = {
 };
 const amzUrl = (x) => x.url || `https://www.amazon.com/s?k=${encodeURIComponent(x.query).replace(/%20/g, '+')}&tag=${encodeURIComponent(amazon.tag)}`;
 function amazonSection() {
-  if (!amazon?.picks?.length) return '';
-  return `<section class="section" id="amazon-picks" aria-labelledby="amz-t"><div class="container">
-  <div class="section-head"><div><span class="eyebrow">Wig-day essentials</span><h2 id="amz-t">The <em>little</em> extras, on Amazon</h2><p>Stands, bonnets, caps and care tools that make any wig last longer. These are everyday accessories from Amazon, not our brand partners, so compare reviews and delivery times before you buy.</p></div></div>
-  <div class="amz-grid">${amazon.picks.map((x) => `<a class="amz" href="${esc(amzUrl(x))}" target="_blank" rel="sponsored nofollow noopener" aria-label="Browse ${esc(x.name)} on Amazon (opens in a new tab)">${x.image ? `<span class="amz-img"><img src="${esc(x.image)}?w=480&amp;h=360&amp;fit=crop&amp;auto=format&amp;q=70" alt="${esc(x.alt || x.name)}" width="480" height="360" loading="lazy" decoding="async"></span>` : `<span class="ic">${amzIc[x.icon] || ic.sparkle}</span>`}<h3>${esc(x.name)}</h3><p>${esc(x.blurb)}</p><span class="amz-cta">Browse on Amazon ${ic.ext}</span></a>`).join('')}</div>
-  <p class="amz-note"><small>${esc(amazon.disclosure)} Prices and availability are set by Amazon sellers and may change. Photos are illustrative, via <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>. New to wigs? Read <a href="/guides/glueless-wigs-for-beginners.html">our beginner's guide</a> first, and see our <a href="/affiliate-disclosure.html">affiliate disclosure</a>.</small></p>
-</div></section>`;
+  // Shop Amazon section, near the top of the home page. Edit src/amazon-section.html to change the picks.
+  return read('src/amazon-section.html');
 }
 
 // ---------- pages ----------
@@ -243,6 +239,7 @@ function home() {
     ${feature('sand', h[2], 'Keratin care · Jumy Bee', 'Care that lasts', 'Smooth from root to tip.', '/collections/hair-care.html', 'Explore hair care')}
   </div>
 </section>
+${amazonSection()}
 
 <section class="rooms" aria-labelledby="tex-t">
   <div class="title"><p class="eyebrow">Find your texture</p><h2 id="tex-t">Shop by Texture</h2><p>Start with the texture you love, then compare styles from four official brands.</p></div>
@@ -269,7 +266,6 @@ ${collection({ id: 'brand-' + b.id, eyebrow: b.id === 'jumybee' ? 'Hair care' : 
     <div class="actions"><a class="btn" href="/guides/hd-lace-vs-transparent-lace.html">Read the lace guide</a></div>
   </div>
 </section>
-${amazonSection()}
 
 <section class="collection band-warm" id="why" aria-labelledby="why-t">
   <div class="section-head"><div><p class="eyebrow">Why shop here</p><h2 id="why-t">Less Guesswork, Better Hair Days</h2></div></div>
