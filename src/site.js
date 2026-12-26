@@ -115,7 +115,7 @@
         var hits = list.filter(function (it) { var h = (it.t + ' ' + it.k).toLowerCase(); return words.every(function (w) { return h.indexOf(w) > -1; }); }).slice(0, 8);
         out.innerHTML = hits.length ? hits.map(function (it) {
           var ext = /^https?:/.test(it.u);
-          return '<a role="option" href="' + esc(it.u) + '"' + (ext ? ' target="_blank" rel="sponsored noopener"' : '') + '>' + (it.i ? '<img src="' + esc(it.i) + '" alt="" loading="lazy">' : '') + '<span>' + esc(it.t) + '<small>' + esc(it.s) + '</small></span></a>';
+          return '<a role="option" href="' + esc(it.u) + '"' + (ext ? ' target="_blank" rel="sponsored noopener"' : '') + '>' + (it.i ? '<img src="' + esc(it.i) + '" alt="' + esc(it.t) + '" loading="lazy">' : '') + '<span>' + esc(it.t) + '<small>' + esc(it.s) + '</small></span></a>';
         }).join('') : '<p class="empty">No matches. Try "glueless", "curly" or "keratin".</p>';
         out.hidden = false; input.setAttribute('aria-expanded', 'true'); sel = -1;
       });
