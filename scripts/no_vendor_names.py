@@ -140,7 +140,7 @@ def page(s):
     def hold(m):
         block = m.group(0)
         ld = re.match(r"(<script[^>]*ld\+json[^>]*>)(.*?)(</script>)", block, re.S)
-        if ld and NAME.search(ld.group(2)):
+        if ld and re.search(ANY, re.sub(r"\"(?:https?:|/)[^\"]*\"", "", ld.group(2)), re.I):
             block = ld.group(1) + json.dumps(clean_json(json.loads(ld.group(2))), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ld.group(3)
         keep.append(block)
         return "\0%d\0" % (len(keep) - 1)
