@@ -16,4 +16,6 @@ node scripts/build.mjs
 | Guides, FAQs, collections, About/Disclosure/Privacy | `src/content.mjs` |
 | Theme and scripts | `src/site.css`, `src/site.js` |
 
+**Home page:** `index.html` is edited by hand and is not rebuilt. Its look is in `assets/runway.css` and the runway in `assets/js/runway.js`; to change a shade colour, edit `body[data-look=…]`, and to change a model, edit the photo in the `cast` list.
+
 Official stores: https://www.unice.com · https://zlikehair.com · https://www.allovehair.com · https://jumybee.com

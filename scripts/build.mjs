@@ -455,7 +455,7 @@ function holidayPage(g = holidayWig) {
 fs.mkdirSync(path.join(ROOT, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src/site.css'), path.join(ROOT, 'assets/site.css'));
 fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(ROOT, 'assets/site.js'));
-write('index.html', home());
+// index.html is the runway home page (assets/runway.css, assets/js/runway.js) and is edited by hand, so it is not rebuilt here.
 for (const c of collections) write(`collections/${c.slug}.html`, collectionPage(c));
 write('brands/index.html', brandsIndex());
 for (const b of data.partners) write(`brands/${b.id}.html`, brandPage(b));
