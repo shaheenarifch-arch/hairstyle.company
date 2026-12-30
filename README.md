@@ -18,4 +18,6 @@ node scripts/build.mjs
 
 **Home page:** `index.html` is edited by hand and is not rebuilt. Its look is in `assets/runway.css` and the runway in `assets/js/runway.js`; to change a shade colour, edit `body[data-look=…]`, and to change a model, edit the photo in the `cast` list.
 
+**Inner pages:** `python3 scripts/runway_look.py` gives a page the runway look (styles in `assets/runway-pages.css`; each page's model and colour are in the `PAGES` list). `python3 scripts/no_vendor_names.py` keeps partner store names out of visible text, titles and search data; links are never changed. Both run on every push. After `node scripts/build.mjs`, run both.
+
 Official stores: https://www.unice.com · https://zlikehair.com · https://www.allovehair.com · https://jumybee.com
