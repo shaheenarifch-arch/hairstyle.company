@@ -68,6 +68,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ring button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .show :focus-visible{outline-color:#fff}
 
+.ring [data-shade=espresso] img,.ring [data-shade=black] img{filter:brightness(1.7)}
+
 /* rails of wigs */
 .rl{min-width:0;position:relative}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(172px,17vw,236px);gap:30px 18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
