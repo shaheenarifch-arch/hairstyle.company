@@ -79,9 +79,10 @@ jobs:
               changed += 1
           print("pages updated:", changed)
           PY
-      - name: Give new pages the runway look, without store names
+      - name: Give new pages the runway look, with clean image descriptions and without store names
         run: |
           python3 scripts/runway_look.py
+          python3 scripts/alt_text.py
           python3 scripts/no_vendor_names.py
       - name: Save
         run: |
